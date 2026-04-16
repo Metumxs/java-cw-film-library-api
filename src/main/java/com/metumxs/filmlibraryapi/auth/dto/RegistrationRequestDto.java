@@ -3,19 +3,20 @@ package com.metumxs.filmlibraryapi.auth.dto;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import static com.metumxs.filmlibraryapi.validation.ValidationConstants.*;
 
 public record RegistrationRequestDto(
-        @NotBlank(message = "name must not be blank")
-        @Size(max = 100, message = "name must be less than or equal to 100 characters")
+        @NotBlank(message = "name {validation.notBlank}")
+        @Size(max = USER_NAME_MAX_LENGTH, message = "{user.name.size}")
         String name,
 
-        @NotBlank(message = "email must not be blank")
-        @Email(message = "email must be a well-formed email address")
-        @Size(max = 255, message = "email must be less than or equal to 255 characters")
+        @NotBlank(message = "email {validation.notBlank}")
+        @Email(message = "{user.email.format}")
+        @Size(max = USER_EMAIL_MAX_LENGTH, message = "{user.email.size}")
         String email,
 
-        @NotBlank(message = "password must not be blank")
-        @Size(min = 8, max = 255, message = "password size must be between 8 and 255 characters")
+        @NotBlank(message = "password {validation.notBlank}")
+        @Size(min = PASSWORD_MIN_LENGTH, max = PASSWORD_MAX_LENGTH, message = "{user.password.size}")
         String password
 )
 {
